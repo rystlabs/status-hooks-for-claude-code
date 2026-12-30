@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "echo working > ~/.claude/state" }] }],
+    "PostToolUse": [{ "hooks": [{ "type": "command", "command": "echo working > ~/.claude/state" }] }],
+    "PostToolUseFailure": [{ "hooks": [{ "type": "command", "command": "echo working > ~/.claude/state" }] }],
+    "PreToolUse": [{ "matcher": "AskUserQuestion", "hooks": [{ "type": "command", "command": "echo needs you > ~/.claude/state" }] }],
+    "PermissionRequest": [{ "hooks": [{ "type": "command", "command": "echo needs you > ~/.claude/state" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "echo done > ~/.claude/state" }] }],
+    "StopFailure": [{ "hooks": [{ "type": "command", "command": "echo needs you > ~/.claude/state" }] }],
+    "Interrupt": [{ "hooks": [{ "type": "command", "command": "echo stopped > ~/.claude/state" }] }]
+  }
+}
